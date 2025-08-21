@@ -1,0 +1,6 @@
+@ESUR.Web_HostAddress = http://localhost:5236
+
+GET {{ESUR.Web_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

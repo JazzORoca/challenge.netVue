@@ -1,0 +1,16 @@
+export const vrules = {
+  required: v => (!!v || v === 0) || 'El campo es requerido',
+  requiredCustom: v => (!!v && String(v).trim() !== '') || 'El campo es requerido',
+  maxLength: (l, txt) => v => (!v || String(v).length <= l) || `El campo ${txt} no debe superar los ${l} caracteres`,
+  number: v => (!isNaN(parseFloat(v))) || 'Debe ingresar un número',
+  numerico: v => (!v || /^[0-9]*$/.test(String(v))) || 'Sólo números',
+  mayorQueCero: v => (!!v && Number(v) !== 0) || 'No puede ser 0',
+  mayorOIgualCero: v => (Number(v) >= 0) || 'Debe ser mayor o igual a 0',
+  decimalesConPunto: v => (!v || /^-?\d+(\.\d+)?$/.test(String(v))) || 'Formato decimal (usar punto)',
+  mayorQueCeroONulo: v => (!v || Number(v) > 0) || 'Debe ser mayor a 0',
+  mayorOIgualQueCeroONulo: v => (!v || Number(v) >= 0) || 'Debe ser ≥ 0',
+  aMayorQueBONulo: b => v => (!v || parseFloat(v) <= parseFloat(b.value)) || 'No superar el máximo',
+  aMenorQueBONulo: b => v => (!v || parseFloat(v) >= parseFloat(b.value)) || 'No inferior al mínimo',
+  esMailValido: v => (!v || /^[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,}$/.test(String(v))) || 'Email inválido',
+  minLength: (l, txt) => v => (!!v && String(v).length >= l) || `El campo ${txt} debe tener al menos ${l} caracteres`,
+}
